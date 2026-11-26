@@ -1,0 +1,1030 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>커피 찌꺼기와 폐지, 스티로폼을 이길 수 있을까요?</title>
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Gowun+Dodum&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#faf6f0;
+  --ink:#2b2420;
+  --sub:#6e625a;
+  --coffee:#8b4d1b;
+  --kraft:#b5651d;
+  --heat:#d9534f;
+  --cool:#3b82c4;
+  --good:#2e8b57;
+  --card:#ffffff;
+  --line:#e6d9c8;
+  --tint:#f3e6d6;
+  --shadow:0 10px 28px rgba(43,36,32,.07);
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px)
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#19130f;
+    --ink:#f3ebe2;
+    --sub:#c2b4a6;
+    --coffee:#dfa874;
+    --kraft:#c47a38;
+    --card:#241c17;
+    --line:#44372f;
+    --tint:#2d221c;
+    --shadow:0 12px 30px rgba(0,0,0,.35)
+  }
+}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 16px);scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:radial-gradient(circle at top right, var(--tint) 0%, var(--bg) 52%);
+  color:var(--ink);
+  font:17px/1.82 'Gowun Dodum',system-ui,-apple-system,sans-serif;
+  word-break:keep-all
+}
+h1,h2,h3,.hd{
+  font-family:'Black Han Sans','Gowun Dodum',sans-serif;
+  font-weight:400;
+  line-height:1.25;
+  margin:0
+}
+button{font:inherit;cursor:pointer;transition:transform .12s ease,opacity .15s ease,background-color .15s ease}
+button:active{transform:scale(.98)}
+:focus-visible{outline:3px solid var(--heat);outline-offset:3px}
+
+.wrap{max-width:760px;margin:0 auto;padding:24px 20px 84px}
+.mast{
+  display:flex;justify-content:space-between;align-items:baseline;gap:12px;
+  border-bottom:3px solid var(--ink);padding-bottom:10px;margin-bottom:24px
+}
+.mast b{font-family:'Black Han Sans',sans-serif;font-size:22px;font-weight:400;letter-spacing:.3px}
+.mast span{color:var(--sub);font-size:14px}
+
+.hero{
+  position:relative;border-radius:18px;overflow:hidden;color:#fff;
+  margin-bottom:14px;box-shadow:var(--shadow);background:#3a2519
+}
+.hero svg{position:absolute;inset:0;width:100%;height:100%}
+.hero .ht{position:relative;padding:64px 24px 24px}
+.kicker{
+  display:inline-block;background:var(--kraft);color:#fff;
+  border-radius:999px;padding:3px 14px;font-size:13.5px;letter-spacing:.2px
+}
+.hero h1{
+  color:#fff;margin:12px 0 8px;
+  font-size:clamp(28px,6.2vw,43px);
+  text-shadow:0 3px 14px rgba(0,0,0,.45)
+}
+.hero .sub{color:#fff;opacity:.94;font-size:16px;margin:0;max-width:58ch}
+.by{
+  display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;
+  color:var(--sub);font-size:14px;border-bottom:1px solid var(--line);
+  padding-bottom:14px;margin-bottom:20px
+}
+
+article h2{
+  font-size:26px;margin:44px 0 12px;color:var(--coffee);
+  display:flex;align-items:center;gap:8px
+}
+article p{margin:0 0 16px}
+.quote{
+  border-left:5px solid var(--kraft);background:var(--card);
+  border-radius:0 12px 12px 0;padding:12px 18px;font-size:19px;
+  margin:22px 0;box-shadow:0 4px 14px rgba(43,36,32,.04)
+}
+
+.box{
+  background:var(--tint);border:1px solid var(--line);
+  border-radius:16px;padding:20px 22px;margin:22px 0
+}
+.box h3{margin:0 0 12px;font-size:20px;color:var(--ink)}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pair>div{
+  background:var(--card);border:1px solid var(--line);
+  border-radius:12px;padding:14px 16px;font-size:15px;line-height:1.65
+}
+.pair b{display:block;font-size:16px;margin-bottom:4px;color:var(--coffee)}
+
+.steps{list-style:none;padding:0;margin:18px 0}
+.steps li{display:flex;gap:14px;margin-bottom:14px;align-items:flex-start}
+.steps i{
+  flex:none;width:32px;height:32px;border-radius:50%;
+  background:var(--coffee);color:var(--bg);font-style:normal;
+  font-family:'Black Han Sans',sans-serif;font-size:16px;
+  display:grid;place-items:center;margin-top:2px
+}
+
+.note{
+  background:var(--card);border:2px dashed var(--kraft);
+  border-radius:14px;padding:15px 18px;margin:20px 0;font-size:15px
+}
+.note b{color:var(--coffee)}
+
+.diag{
+  background:var(--card);border:1px solid var(--line);
+  border-radius:16px;padding:14px;margin:20px 0;box-shadow:var(--shadow)
+}
+.diag svg{width:100%;height:auto;display:block}
+.diag text{fill:var(--ink);font-family:'Gowun Dodum',sans-serif}
+
+.tw{overflow-x:auto;margin:18px 0;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:4px 8px}
+table{border-collapse:collapse;width:100%;min-width:400px;font-size:15px}
+th,td{padding:9px 10px;text-align:right;border-bottom:1px solid var(--line)}
+th{color:var(--sub);font-weight:700}
+th:first-child,td:first-child{text-align:left}
+tbody tr:last-child td{border-bottom:0}
+tr.total td{font-weight:700;border-top:2px solid var(--ink);color:var(--coffee)}
+.vt{min-width:0}
+.vt th,.vt td{text-align:left;vertical-align:top}
+
+.thermo{
+  background:var(--card);border:1px solid var(--line);
+  border-radius:16px;padding:18px;margin:20px 0;box-shadow:var(--shadow)
+}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;text-align:center}
+.tube{
+  height:180px;width:36px;margin:0 auto;border-radius:18px;
+  background:var(--tint);position:relative;overflow:hidden;border:2px solid var(--line)
+}
+.tube i{
+  position:absolute;left:0;right:0;bottom:0;
+  background:var(--c);transition:height .35s cubic-bezier(.22,1,.36,1)
+}
+.cols b{display:block;font-family:'Black Han Sans',sans-serif;font-weight:400;font-size:22px;margin-top:8px}
+.cols small{color:var(--sub);font-size:13px;display:block;line-height:1.4;margin-top:2px}
+.ctl{display:flex;gap:12px;align-items:center;margin-top:16px}
+.ctl input{flex:1;accent-color:var(--coffee)}
+.btn-pri,.ctl button,.q button{
+  background:var(--coffee);color:#fff;border:0;border-radius:999px;
+  padding:7px 18px;font-size:14.5px
+}
+.btn-sec{
+  background:var(--tint);color:var(--ink);border:1px solid var(--line);
+  border-radius:999px;padding:7px 16px;font-size:14px
+}
+.min{font-family:'Black Han Sans',sans-serif;font-size:20px;min-width:62px;text-align:right;color:var(--coffee)}
+
+.bars{margin:20px 0;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.bar{
+  display:grid;grid-template-columns:124px 1fr 64px;gap:12px;
+  align-items:center;margin-bottom:12px;font-size:15px
+}
+.bar:last-child{margin-bottom:0}
+.bar .track{background:var(--tint);border-radius:999px;height:22px;overflow:hidden}
+.bar .fill{height:100%;border-radius:999px;background:var(--c);width:var(--w);transition:width .4s ease}
+.bar b{text-align:right;font-variant-numeric:tabular-nums}
+
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:20px 0}
+.facts>div{
+  background:var(--tint);border:1px solid var(--line);
+  border-radius:14px;padding:16px 14px;text-align:center;font-size:14px;line-height:1.5
+}
+.facts b{
+  display:block;font-family:'Black Han Sans',sans-serif;font-weight:400;
+  font-size:28px;color:var(--coffee);margin-bottom:4px
+}
+
+.anim-ctl{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:12px 0 18px}
+.anim-ctl label{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--sub);margin-left:auto}
+
+/* Simulator */
+.sim{
+  display:grid;grid-template-columns:1fr 1.08fr;gap:16px;
+  margin:22px 0;align-items:start
+}
+.sim .p{
+  background:var(--card);border:1px solid var(--line);
+  border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:12px;
+  box-shadow:var(--shadow);font-size:14.5px;line-height:1.5
+}
+.sim .lb{margin:0;font-size:12.5px;color:var(--sub);font-weight:700}
+.sim .hn{font-family:'Black Han Sans',sans-serif;font-weight:400;font-size:21px;margin:0;color:var(--coffee)}
+.sim .bn{font-family:'Black Han Sans',sans-serif;font-weight:400;font-size:40px;line-height:1.05;color:var(--ink)}
+.sim .rdx{margin:0;font-size:13.5px;color:var(--sub)}
+.sim .rws{display:flex;flex-direction:column;gap:8px}
+.sim .rw{display:grid;grid-template-columns:98px 1fr 56px;gap:8px;align-items:center}
+.sim .rw small{font-size:12.5px;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sim .rw.mine small{color:var(--ink);font-weight:700}
+.sim .rw b{text-align:right;font-size:13px;font-variant-numeric:tabular-nums}
+.sim .tube{height:12px;width:auto;margin:0;border-radius:999px;border:0;background:var(--tint)}
+.sim .tube i{top:0;bottom:0;left:0;right:auto;height:100%!important;border-radius:999px;transition:width .3s ease}
+.sim .mixbar{
+  display:flex;height:24px;border-radius:8px;overflow:hidden;
+  background:var(--tint);border:1px solid var(--line)
+}
+.sim .mixbar span{
+  display:grid;place-items:center;color:#fff;font-size:11.5px;
+  overflow:hidden;white-space:nowrap;padding:0 4px;
+  text-shadow:0 1px 2px rgba(0,0,0,.55);transition:width .25s ease
+}
+.sim .btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:2px}
+.sim .btns .pri{background:var(--coffee);color:#fff;border:0;border-radius:999px;padding:6px 16px;font-size:13.5px}
+.sim .btns .gh{background:var(--tint);color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:13.5px}
+
+.sim .g2{display:grid;grid-template-columns:1fr 1fr;gap:8px 14px}
+.sim .sl{display:grid;grid-template-columns:56px 1fr 48px;gap:6px;align-items:center;font-size:13px}
+.sim .sl input{width:100%;accent-color:var(--coffee);margin:0}
+.sim .sl output{text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
+
+.sim .pre{display:flex;flex-wrap:wrap;gap:6px}
+.sim .pre button{
+  background:var(--tint);color:var(--ink);border:1px solid var(--line);
+  border-radius:999px;padding:4px 12px;font-size:12.5px
+}
+.sim .pre button:hover{border-color:var(--coffee)}
+.sim .add{display:flex;gap:8px}
+.sim .add input{
+  flex:1;min-width:0;font:inherit;font-size:13.5px;
+  padding:5px 10px;border:1px solid var(--line);border-radius:8px;
+  background:var(--bg);color:var(--ink)
+}
+.sim .add button{
+  background:var(--coffee);color:#fff;border:0;
+  border-radius:8px;padding:5px 14px;font-size:13px
+}
+.sim .ing{
+  display:grid;grid-template-columns:74px 1fr 52px 54px 24px;
+  gap:6px;align-items:center;margin-bottom:6px;font-size:13px
+}
+.sim .ing input[type=range]{width:100%;accent-color:var(--coffee);margin:0}
+.sim .ing input[type=number]{
+  width:100%;font:inherit;font-size:12.5px;padding:2px 4px;
+  border:1px solid var(--line);border-radius:6px;
+  background:var(--bg);color:var(--ink);text-align:right
+}
+.sim .ing .x{
+  background:none;border:0;color:var(--sub);font-size:17px;
+  line-height:1;padding:0;border-radius:6px
+}
+.sim .ing .x:hover{color:var(--heat);background:var(--tint)}
+.sim .sv{list-style:none;padding:0;margin:4px 0 0;font-size:12.5px}
+.sim .sv li{
+  display:flex;justify-content:space-between;align-items:center;gap:8px;
+  background:var(--tint);border-radius:8px;padding:6px 10px;margin-bottom:5px
+}
+.sim .sv button{background:none;border:0;color:var(--sub);font-size:14px;padding:0 4px}
+.sim .sv button:hover{color:var(--heat)}
+
+.chk label{
+  display:flex;gap:12px;align-items:flex-start;
+  background:var(--card);border:1px solid var(--line);
+  border-radius:12px;padding:12px 16px;margin-bottom:10px;cursor:pointer
+}
+.chk input{margin-top:5px;width:17px;height:17px;accent-color:var(--coffee);flex:none}
+.chk input:checked+span{text-decoration:line-through;color:var(--sub)}
+
+details{
+  background:var(--card);border:1px solid var(--line);
+  border-radius:12px;padding:12px 16px;margin-bottom:10px
+}
+summary{cursor:pointer;font-weight:700;color:var(--ink)}
+details p{margin:10px 0 0;font-size:15px;color:var(--sub)}
+
+.q{
+  background:var(--card);border:1px solid var(--line);
+  border-radius:16px;padding:18px;margin:14px 0;box-shadow:0 4px 14px rgba(43,36,32,.04)
+}
+.q p{font-weight:700;margin:0 0 12px}
+.q .o{display:flex;flex-wrap:wrap;gap:8px}
+.q .o button{background:var(--tint);color:var(--ink);border:1px solid var(--line)}
+.q .o button.ok{background:var(--good);color:#fff;border-color:var(--good)}
+.q .o button.no{background:var(--heat);color:#fff;border-color:var(--heat)}
+.q .fb{margin:12px 0 0;font-size:14.5px;font-weight:400;color:var(--sub)}
+
+.end{
+  margin-top:20px;padding:20px;background:var(--tint);
+  border-radius:16px;border:1px solid var(--line)
+}
+
+@media(max-width:640px){
+  .sim{grid-template-columns:1fr}
+  .pair,.facts{grid-template-columns:1fr}
+  .bar{grid-template-columns:96px 1fr 58px;gap:8px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="mast">
+    <b>업사이클 건축 온라인 잡지</b>
+    <span>통합과학 · 열전도와 단열</span>
+  </div>
+
+  <article id="art">
+    <header class="hero">
+      <svg viewBox="0 0 640 260" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <rect width="640" height="260" fill="#4a3226"/>
+        <rect width="640" height="120" fill="#3b82c4" opacity=".28"/>
+        <g fill="#b5651d">
+          <circle cx="70" cy="60" r="30"/><circle cx="150" cy="38" r="18"/>
+          <circle cx="250" cy="76" r="34"/><circle cx="360" cy="40" r="20"/>
+          <circle cx="470" cy="70" r="30"/><circle cx="570" cy="34" r="18"/>
+          <circle cx="600" cy="110" r="22"/><circle cx="40" cy="130" r="16"/>
+        </g>
+        <g fill="none" stroke="#d9534f" stroke-width="5" stroke-linecap="round">
+          <path d="M420 190c16-16 16-32 0-48s-16-32 0-48"/>
+          <path d="M480 190c16-16 16-32 0-48s-16-32 0-48"/>
+          <path d="M540 190c16-16 16-32 0-48s-16-32 0-48"/>
+        </g>
+        <rect y="110" width="640" height="150" fill="#2b1d16" opacity=".55"/>
+      </svg>
+      <div class="ht">
+        <span class="kicker">친환경 건축 · 통합과학</span>
+        <h1>커피 찌꺼기와 폐지, 스티로폼을 이길 수 있을까요?</h1>
+        <p class="sub">매일 버려지는 재료로 단열재를 만들고, 30분 동안 열이 얼마나 새는지 직접 재 봤어요.</p>
+      </div>
+    </header>
+    <div class="by">
+      <span>열전도와 단열 탐구 기록</span>
+      <span>측정 간격 5분 · 총 30분</span>
+    </div>
+
+    <div class="box">
+      <h3>핵심 요약</h3>
+      <div class="pair">
+        <div><b>궁금했던 것</b>버려지는 커피 찌꺼기와 폐지로 만든 단열재도 스티로폼만큼 열을 막아 줄까?</div>
+        <div><b>해 본 것</b>상자 3개에 보온재 없음, 커피·폐지 단열재, 스티로폼을 달고 섭씨 60도 물의 열이 얼마나 새는지 30분간 쟀어요.</div>
+        <div><b>나온 결과</b>상자 바깥 온도가 올라간 폭은 없음 6.3도, 커피·폐지 3.0도, 스티로폼 2.1도였어요.</div>
+        <div><b>알게 된 것</b>알갱이와 섬유 사이의 작은 공기 층이 열을 붙잡아 준 덕분에 스티로폼과 비슷한 수준이 나왔어요.</div>
+      </div>
+    </div>
+
+    <h2>실험 동기</h2>
+    <p>국제 에너지 가격이 오르면서 난방비 부담이 커졌어요. 겨울마다 고지서를 볼 때면 집 안의 따뜻한 열이 벽이나 창문으로 새어 나가는 걸 막는 ‘단열’이 얼마나 중요한지 실감하게 되죠.</p>
+    <p>버려지는 재료를 다시 쓰는 업사이클링 건축에 관심이 생기면서 이런 질문이 떠올랐어요.</p>
+    <div class="quote">매일 버려지는 커피 찌꺼기와 폐지로도 스티로폼만큼 열을 막는 단열재를 만들 수 있을까?</div>
+
+    <div class="box">
+      <h3>잠깐, 단열은 어떻게 이뤄질까요?</h3>
+      <p>통합과학에서 배우는 <strong>전도</strong>가 열쇠예요. 전도는 열이 물질을 타고 이웃한 입자로 옮겨 가는 현상이에요.</p>
+      <div class="pair">
+        <div><b>열이 잘 흐르는 금속</b>금속 안에는 열을 빠르게 실어 나르는 자유전자가 많아요. 뜨거운 국에 담근 쇠숟가락 손잡이가 금방 뜨거워지는 이유예요.</div>
+        <div><b>열이 더디게 가는 공기 층</b>스티로폼이나 나무에는 자유전자가 거의 없고 작은 공기 층이 촘촘해요. 멈춰 있는 공기는 열을 느리게 전해서 겨울 패딩이 따뜻한 것과 같은 원리예요.</div>
+      </div>
+    </div>
+
+    <h2>직접 만들고, 30분 동안 재 봤어요</h2>
+    <p>가설은 이랬어요. “커피 찌꺼기와 폐지 단열재는 단열재가 없을 때보다 바깥 온도가 덜 오르고, 스티로폼과 비슷한 수준일 것이다.”</p>
+    <ol class="steps">
+      <li><i>1</i><div><b>단열 블록 만들기</b><br>잘게 찢은 폐지와 말린 커피 찌꺼기를 물풀과 섞어 가로 5cm, 세로 5cm, 두께 1cm 블록으로 만들고, 3일간 완전히 말렸어요.</div></li>
+      <li><i>2</i><div><b>상자 3개 나누기</b><br>똑같은 상자를 A(보온재 없음), B(커피 찌꺼기·폐지 단열재), C(스티로폼)로 나눴어요. 단열재 크기는 모두 같아요.</div></li>
+      <li><i>3</i><div><b>따뜻한 물 넣고 재기</b><br>섭씨 60도로 맞춘 물을 페트병에 같은 양씩 담아 상자에 넣고, 5분마다 30분 동안 상자 바깥쪽 같은 지점의 온도를 쟀어요.</div></li>
+    </ol>
+    <div class="note"><b>똑같이 맞춘 것들 (통제변인)</b><br>상자 크기와 재질, 단열재 크기, 물의 양과 처음 온도, 측정 위치와 시간(5분 간격, 총 30분)이에요. 달라진 건 보온재 종류(조작변인)뿐이에요.</div>
+
+    <div class="diag">
+      <svg viewBox="0 0 640 200" role="img" aria-label="상자 세 개의 단면. A는 단열재 없음, B는 커피·폐지 단열재, C는 스티로폼">
+        <g font-size="14" text-anchor="middle">
+          <g>
+            <rect x="20" y="30" width="170" height="120" rx="6" fill="none" stroke="#6e625a" stroke-width="3"/>
+            <rect x="85" y="60" width="40" height="70" rx="8" fill="#f2b8b5"/>
+            <text x="105" y="100">60도</text>
+            <path d="M200 90h24" stroke="#d9534f" stroke-width="5" stroke-linecap="round"/>
+            <path d="M200 70h24M200 110h24" stroke="#d9534f" stroke-width="5" stroke-linecap="round"/>
+            <text x="105" y="180">A 보온재 없음</text>
+          </g>
+          <g>
+            <rect x="235" y="30" width="170" height="120" rx="6" fill="none" stroke="#6e625a" stroke-width="3"/>
+            <rect x="235" y="30" width="14" height="120" fill="#b5651d"/>
+            <rect x="300" y="60" width="40" height="70" rx="8" fill="#f2b8b5"/>
+            <text x="320" y="100">60도</text>
+            <path d="M415 90h12" stroke="#b5651d" stroke-width="5" stroke-linecap="round"/>
+            <text x="320" y="180">B 커피·폐지</text>
+          </g>
+          <g>
+            <rect x="450" y="30" width="170" height="120" rx="6" fill="none" stroke="#6e625a" stroke-width="3"/>
+            <rect x="450" y="30" width="14" height="120" fill="#3b82c4"/>
+            <rect x="515" y="60" width="40" height="70" rx="8" fill="#f2b8b5"/>
+            <text x="535" y="100">60도</text>
+            <text x="535" y="180">C 스티로폼</text>
+          </g>
+        </g>
+      </svg>
+      <small style="color:var(--sub);display:block;text-align:center;margin-top:6px">단면 모식도예요. 화살표가 길수록 바깥으로 열이 많이 빠져나가요.</small>
+    </div>
+
+    <div class="tw">
+      <table class="vt">
+        <thead><tr><th style="width:120px">변인 구분</th><th>이번 실험에서의 조건</th></tr></thead>
+        <tbody>
+          <tr><td><b>조작변인</b><br><small style="color:var(--sub)">바꾼 것</small></td><td>보온재 종류 (없음 · 커피 찌꺼기·폐지 · 스티로폼)</td></tr>
+          <tr><td><b>종속변인</b><br><small style="color:var(--sub)">잰 것</small></td><td>30분 동안 상자 바깥쪽 표면 온도 변화</td></tr>
+          <tr><td><b>통제변인</b><br><small style="color:var(--sub)">같게 한 것</small></td><td>상자 크기와 재질, 단열재 크기, 물의 양과 처음 온도(60°C), 측정 위치와 시간</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>결과는 이랬어요</h2>
+    <p>실내 온도는 22.0도였어요. 슬라이더를 움직이거나 재생 버튼을 누르면 시간에 따라 상자 바깥 온도가 어떻게 달라지는지 볼 수 있어요.</p>
+    <div class="thermo">
+      <div class="cols">
+        <div><div class="tube" style="--c:#d9534f"><i id="f0"></i></div><b id="t0">22.0도</b><small>A<br>보온재 없음</small></div>
+        <div><div class="tube" style="--c:#b5651d"><i id="f1"></i></div><b id="t1">22.0도</b><small>B<br>커피·폐지</small></div>
+        <div><div class="tube" style="--c:#3b82c4"><i id="f2"></i></div><b id="t2">22.0도</b><small>C<br>스티로폼</small></div>
+      </div>
+      <div class="ctl">
+        <button id="play" type="button">재생</button>
+        <input id="sl" type="range" min="0" max="6" value="0" aria-label="시간">
+        <span class="min" id="mn">0분</span>
+      </div>
+    </div>
+
+    <div class="tw">
+      <table>
+        <thead><tr><th>시간</th><th>A. 없음</th><th>B. 커피·폐지</th><th>C. 스티로폼</th></tr></thead>
+        <tbody>
+          <tr><td>0분</td><td>22.0도</td><td>22.0도</td><td>22.0도</td></tr>
+          <tr><td>5분</td><td>24.8도</td><td>23.1도</td><td>22.7도</td></tr>
+          <tr><td>10분</td><td>27.1도</td><td>24.2도</td><td>23.5도</td></tr>
+          <tr><td>15분</td><td>28.6도</td><td>25.0도</td><td>24.1도</td></tr>
+          <tr><td>20분</td><td>29.2도</td><td>25.4도</td><td>24.4도</td></tr>
+          <tr><td>25분</td><td>28.9도</td><td>25.3도</td><td>24.3도</td></tr>
+          <tr><td>30분</td><td>28.3도</td><td>25.0도</td><td>24.1도</td></tr>
+          <tr class="total"><td>30분 변화량</td><td>+6.3도</td><td>+3.0도</td><td>+2.1도</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="bars" aria-label="30분 동안 오른 온도 비교">
+      <div class="bar"><span>A 보온재 없음</span><div class="track"><div class="fill" style="--c:#d9534f;--w:100%"></div></div><b>+6.3도</b></div>
+      <div class="bar"><span>B 커피·폐지</span><div class="track"><div class="fill" style="--c:#b5651d;--w:47.6%"></div></div><b>+3.0도</b></div>
+      <div class="bar"><span>C 스티로폼</span><div class="track"><div class="fill" style="--c:#3b82c4;--w:33.3%"></div></div><b>+2.1도</b></div>
+    </div>
+
+    <p>맨 상자 A는 바깥 온도가 6.3도 올랐는데, 커피 찌꺼기·폐지 단열재를 붙인 B는 3.0도만 올랐어요. 열이 새는 폭이 절반 아래로 줄었죠. 스티로폼 C(+2.1도)와는 0.9도 차이라서 꽤 비슷한 단열 성능이에요. 가설이 맞았어요.</p>
+
+    <div class="facts">
+      <div><b>절반 이하</b>B는 단열재가 없을 때보다 온도가 절반 가까이 덜 올랐어요</div>
+      <div><b>0.9도</b>B와 스티로폼 C의 30분 뒤 온도 변화량 차이</div>
+      <div><b>20분</b>세 상자 모두 바깥 온도가 가장 높았던 때, 이후엔 서서히 내려가요</div>
+    </div>
+
+    <h2>왜 이런 결과가 나왔을까요?</h2>
+    <p>커피 찌꺼기 알갱이와 폐지 섬유 사이에는 작은 공기 층이 생겨요. 이불 속 솜 사이사이에 공기가 갇혀 따뜻한 것과 비슷해요. 그 공기가 열의 이동(전도)을 늦춰 준 덕분에, 버려지는 재료도 친환경 건축 단열재로 쓸 가능성이 충분하다는 걸 확인했어요.</p>
+    <div class="note"><b>아쉬웠던 점과 한계</b><br>손으로 만들다 보니 스티로폼보다 두께와 밀도가 고르지 못했고, 습기나 불에 약할 수 있어요. 다음에는 재료 비율을 조절하고 방수·방염 처리까지 보완해 보고 싶어요.</div>
+
+    <h2>열은 얼마나 빨리 지나갈까요?</h2>
+    <p>재료마다 알갱이(입자)가 열을 옆으로 넘기는 속도가 달라요. 왼쪽은 뜨거운 쪽, 오른쪽은 차가운 쪽이에요. 알갱이가 빨개질수록 뜨겁고 더 많이 떨려요. 오른쪽 막대가 길수록 열이 많이 건너왔다는 뜻이에요.</p>
+    <div class="diag">
+      <canvas id="cv" style="width:100%;height:260px;display:block" role="img" aria-label="재료별로 열이 알갱이를 따라 오른쪽으로 전달되는 속도를 보여 주는 움직이는 그림"></canvas>
+    </div>
+    <div class="anim-ctl">
+      <button type="button" class="btn-pri" id="cp">멈춤</button>
+      <button type="button" class="btn-sec" id="cr">다시 시작</button>
+      <label>빠르기 <input id="cs" type="range" min="1" max="4" value="2" style="width:110px;accent-color:var(--coffee)"></label>
+    </div>
+    <div class="note"><b>이 그림은 모형이에요</b><br>열이 입자를 타고 옮겨 가는 모습을 쉽게 보여 주려고 만든 시뮬레이션이에요. 금속은 비교용이고, 마지막 줄은 아래에서 조합한 <strong>내 단열재</strong>의 점수에 맞춰 속도가 달라져요.</div>
+
+    <h2>내 단열재 만들어 보기</h2>
+    <p>재료를 배합하고, 두께·온도·시간을 조절해 보세요. 오른쪽 틈새 점수(공기 층 효과)가 높을수록 열을 더 잘 막아 줘요.</p>
+    <div class="sim">
+      <section class="p">
+        <p class="lb">내 단열재 예측 결과</p>
+        <h3 class="hn" id="hn">커피 찌꺼기 + 폐지</h3>
+        <div>
+          <p class="lb" id="rtl" style="margin-bottom:2px">30분 뒤 바깥 온도</p>
+          <div class="bn" id="rs">25.0도</div>
+        </div>
+        <p id="rd" class="rdx"></p>
+        <div class="rws">
+          <div class="rw"><small>A 없음</small><div class="tube" style="--c:#d9534f"><i id="x0"></i></div><b id="y0">28.3도</b></div>
+          <div class="rw"><small>B 커피·폐지</small><div class="tube" style="--c:#b5651d"><i id="x1"></i></div><b id="y1">25.0도</b></div>
+          <div class="rw"><small>C 스티로폼</small><div class="tube" style="--c:#3b82c4"><i id="x2"></i></div><b id="y2">24.1도</b></div>
+          <div class="rw mine"><small><span id="nmL">내 단열재</span></small><div class="tube" style="--c:#2e8b57"><i id="x3"></i></div><b id="y3">25.0도</b></div>
+        </div>
+        <div class="mixbar" id="mix" aria-label="재료 비율 막대"></div>
+        <p id="rm" class="lb"></p>
+        <div class="btns">
+          <button type="button" id="pl" class="pri">시간 재생</button>
+          <button type="button" id="sv" class="gh">레시피 저장</button>
+          <button type="button" id="rs2" class="gh">처음으로</button>
+        </div>
+      </section>
+
+      <section class="p">
+        <p class="lb">실험 조건 조절</p>
+        <div class="g2">
+          <div class="sl"><label for="th">두께</label><input id="th" type="range" min="0.5" max="5" step="0.5" value="1"><output id="oth">1cm</output></div>
+          <div class="sl"><label for="tw">물 온도</label><input id="tw" type="range" min="40" max="90" step="5" value="60"><output id="otw">60도</output></div>
+          <div class="sl"><label for="rt2">방 온도</label><input id="rt2" type="range" min="10" max="30" step="1" value="22"><output id="ort">22도</output></div>
+          <div class="sl"><label for="ti">시간</label><input id="ti" type="range" min="0" max="30" step="1" value="30"><output id="oti">30분</output></div>
+        </div>
+
+        <p class="lb" style="margin-top:4px">재료 배합 (슬라이더: 스푼 · 숫자 칸: 틈새 점수)</p>
+        <div class="pre" id="pre"></div>
+        <div class="add">
+          <input id="nm" type="text" maxlength="12" placeholder="다른 재료 이름 (예: 왕겨, 뽕나무 껍질)" aria-label="재료 이름">
+          <button type="button" id="ad">추가</button>
+        </div>
+        <div id="rows"></div>
+        <ul class="sv" id="svl"></ul>
+      </section>
+    </div>
+    <div class="note"><b>꼭 알아 두세요</b><br>이 시뮬레이터의 수치는 실험 데이터를 바탕으로 만든 교육용 계산 모델이에요. 실제 건축 자재로 쓰려면 열전도율(W/m·K) 측정, 난연(방염) 시험, 방습·곰팡이 저항성 검증이 추가로 필요해요.</div>
+
+    <h2>다음엔 이렇게 해 볼래요</h2>
+    <div class="chk">
+      <label><input type="checkbox"><span>커피 찌꺼기와 폐지의 비율을 1:1, 2:1, 1:2로 바꿔 가며 최적 비율 찾기</span></label>
+      <label><input type="checkbox"><span>두께와 밀도를 일정하게 찍어 내는 압착 틀 만들기</span></label>
+      <label><input type="checkbox"><span>습기에 강하도록 천연 왁스나 방수 코팅 요소 더하기</span></label>
+      <label><input type="checkbox"><span>불에 강하도록 붕산염·베이킹소다 등 친환경 방염 요소 탐구하기</span></label>
+    </div>
+
+    <h2>용어 사전</h2>
+    <details><summary>전도 (Conduction)</summary><p>열이 물질을 타고 이웃한 입자로 직접 옮겨 가는 열전달 방식이에요. 뜨거운 국에 담근 쇠숟가락 손잡이가 데워지는 게 전도예요.</p></details>
+    <details><summary>단열 (Thermal Insulation)</summary><p>열이 안팎으로 드나드는 것을 막아 주는 일이에요. 겨울에는 집 안의 따뜻한 열을 지키고, 여름에는 바깥의 뜨거운 열을 막아 줘요.</p></details>
+    <details><summary>자유전자 (Free Electron)</summary><p>금속 안에서 원자핵에 묶이지 않고 자유롭게 움직이며 열과 전기를 빠르게 옮기는 입자예요.</p></details>
+    <details><summary>업사이클링 (Upcycling)</summary><p>버려지는 자원을 단순히 재활용(Recycling)하는 데서 한 걸음 더 나아가, 디자인과 새로운 기능을 더해 더 가치 있는 제품으로 다시 태어나게 하는 일이에요.</p></details>
+    <details><summary>조작변인 · 종속변인 · 통제변인</summary><p>실험에서 의도적으로 다르게 하는 조건(조작변인), 그 결과로 변하는 측정값(종속변인), 공정한 비교를 위해 똑같이 유지하는 조건(통제변인)을 뜻해요.</p></details>
+
+    <h2>퀴즈로 확인해 보세요</h2>
+    <div id="quiz"></div>
+
+    <h2>느낀 점</h2>
+    <p class="end">버려지는 커피 찌꺼기와 폐지로 단열재를 만들고 스티로폼과 견줘 보니, 통합과학에서 배운 열전도 원리가 실제 건축에서 어떻게 쓰이는지 생생하게 이해할 수 있었어요. 앞으로 건축공학을 공부해서 환경을 지키면서도 단열·방염 성능이 뛰어난 친환경 건축 자재를 만드는 사람이 되고 싶어요.</p>
+  </article>
+</div>
+
+<script>
+(function(){
+  // 1. 실험 결과 온도계 인터랙션
+  var D = [
+    [22.0, 24.8, 27.1, 28.6, 29.2, 28.9, 28.3],
+    [22.0, 23.1, 24.2, 25.0, 25.4, 25.3, 25.0],
+    [22.0, 22.7, 23.5, 24.1, 24.4, 24.3, 24.1]
+  ];
+  var sl = document.getElementById('sl');
+  var pl = document.getElementById('play');
+  var tm = null;
+
+  function up(){
+    var k = +sl.value;
+    document.getElementById('mn').textContent = (k * 5) + '분';
+    for(var n = 0; n < 3; n++){
+      var pct = ((D[n][k] - 20) / (31 - 20)) * 100;
+      document.getElementById('f' + n).style.height = Math.max(6, Math.min(100, pct)) + '%';
+      document.getElementById('t' + n).textContent = D[n][k].toFixed(1) + '도';
+    }
+  }
+  sl.oninput = up;
+  up();
+
+  pl.onclick = function(){
+    if(tm){
+      clearInterval(tm);
+      tm = null;
+      pl.textContent = '재생';
+      return;
+    }
+    sl.value = 0;
+    up();
+    pl.textContent = '멈춤';
+    tm = setInterval(function(){
+      if(+sl.value >= 6){
+        clearInterval(tm);
+        tm = null;
+        pl.textContent = '재생';
+        return;
+      }
+      sl.value = +sl.value + 1;
+      up();
+    }, 700);
+  };
+
+  // 2. 퀴즈
+  var Q = [
+    ['30분 동안 상자 바깥 온도가 가장 적게 오른 것은?', ['A 보온재 없음', 'B 커피·폐지', 'C 스티로폼'], 2, '스티로폼 C가 +2.1도로 가장 적게 올랐고, 커피·폐지 B도 +3.0도로 매우 우수했어요.'],
+    ['단열재 안에서 열의 이동(전도)을 늦춘 핵심 주인공은?', ['자유전자', '작은 공기 층', '물풀'], 1, '알갱이와 섬유 사이에 갇힌 작은 공기 층이 열전도를 늦췄어요.'],
+    ['이번 실험에서 일부러 다르게 바꾼 조건(조작변인)은?', ['물의 양', '상자 크기', '보온재 종류'], 2, '바꾼 건 보온재 종류뿐이고, 나머지 조건은 모두 동일하게 통제했어요.']
+  ];
+  var qz = document.getElementById('quiz');
+  Q.forEach(function(q){
+    var d = document.createElement('div');
+    d.className = 'q';
+    var p = document.createElement('p');
+    p.textContent = q[0];
+    var o = document.createElement('div');
+    o.className = 'o';
+    var f = document.createElement('p');
+    f.className = 'fb';
+    q[1].forEach(function(t, n){
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.textContent = t;
+      b.onclick = function(){
+        var bs = o.children;
+        for(var m = 0; m < bs.length; m++) bs[m].className = '';
+        b.className = (n === q[2]) ? 'ok' : 'no';
+        f.textContent = (n === q[2]) ? ('정답이에요! ' + q[3]) : '아쉬워요. 다시 한번 골라 보세요.';
+      };
+      o.appendChild(b);
+    });
+    d.appendChild(p);
+    d.appendChild(o);
+    d.appendChild(f);
+    qz.appendChild(d);
+  });
+})();
+
+(function(){
+  // 3. 단열재 시뮬레이터 & 입자 열전도 캔버스 애니메이션
+  var g = function(id){ return document.getElementById(id); };
+  var PRESETS = [
+    ['커피 찌꺼기', 1.0],
+    ['폐지', 1.3],
+    ['톱밥', 0.9],
+    ['솜', 1.6],
+    ['쌀겨', 0.95],
+    ['코르크', 1.45]
+  ];
+  var COL = {
+    '커피 찌꺼기': '#5c3a21',
+    '폐지': '#b8afa0',
+    '톱밥': '#c99b5f',
+    '솜': '#8faec9',
+    '쌀겨': '#cfa94e',
+    '코르크': '#9c6644'
+  };
+  function col(name){
+    if(COL[name]) return COL[name];
+    var h = 0;
+    for(var i = 0; i < name.length; i++) h = (h * 31 + name.charCodeAt(i)) % 360;
+    return 'hsl(' + h + ', 45%, 46%)';
+  }
+
+  var L = []; // 활성 재료 리스트
+  var rows = g('rows');
+  var AC = [0, 2.8, 5.1, 6.6, 7.2, 6.9, 6.3];
+  var simTimer = null;
+  var customScore = 1.15;
+
+  function curveA(t){
+    var i = Math.min(5, Math.floor(t / 5));
+    var f = (t - i * 5) / 5;
+    return AC[i] + (AC[i + 1] - AC[i]) * f;
+  }
+
+  function addIngredient(name, amount, score){
+    var existing = L.find(function(item){ return item.n === name; });
+    if(existing){
+      existing.a = Math.min(10, existing.a + (amount || 1));
+      existing.r.value = existing.a;
+      run();
+      return;
+    }
+    var item = { n: name, a: amount, s: score };
+    var row = document.createElement('div');
+    row.className = 'ing';
+
+    var lbl = document.createElement('span');
+    lbl.textContent = name;
+    lbl.style.fontWeight = '700';
+    lbl.style.overflow = 'hidden';
+    lbl.style.textOverflow = 'ellipsis';
+    lbl.style.whiteSpace = 'nowrap';
+
+    var rng = document.createElement('input');
+    rng.type = 'range';
+    rng.min = '0';
+    rng.max = '10';
+    rng.step = '1';
+    rng.value = String(amount);
+    rng.setAttribute('aria-label', name + ' 양');
+
+    var out = document.createElement('span');
+    out.style.textAlign = 'right';
+    out.style.fontVariantNumeric = 'tabular-nums';
+
+    var num = document.createElement('input');
+    num.type = 'number';
+    num.min = '0.1';
+    num.max = '3.0';
+    num.step = '0.1';
+    num.value = score.toFixed(1);
+    num.setAttribute('aria-label', name + ' 틈새 점수');
+
+    var del = document.createElement('button');
+    del.type = 'button';
+    del.className = 'x';
+    del.textContent = '×';
+    del.setAttribute('aria-label', name + ' 삭제');
+
+    rng.oninput = function(){
+      item.a = +rng.value;
+      run();
+    };
+    num.oninput = function(){
+      var v = parseFloat(num.value);
+      if(!isNaN(v) && v > 0){
+        item.s = Math.min(3, Math.max(0.1, v));
+        run();
+      }
+    };
+    del.onclick = function(){
+      L = L.filter(function(x){ return x !== item; });
+      row.remove();
+      run();
+    };
+
+    item.r = rng;
+    item.o = out;
+    item.num = num;
+    item.el = row;
+
+    row.appendChild(lbl);
+    row.appendChild(rng);
+    row.appendChild(out);
+    row.appendChild(num);
+    row.appendChild(del);
+    rows.appendChild(row);
+    L.push(item);
+    run();
+  }
+
+  function info(){
+    var tot = 0, S = 0.05, nm = [], nn = [];
+    L.forEach(function(r){ tot += r.a; });
+    L.forEach(function(r){
+      if(tot > 0) S += (r.a / tot) * 0.9 * r.s;
+      if(r.a > 0){
+        nm.push(r.n + ' ' + r.a + '스푼');
+        nn.push(r.n);
+      }
+    });
+    return {
+      tot: tot,
+      S: S,
+      t: nm.length ? nm.join(', ') : '재료 없음',
+      n: nn.length ? nn.join(' + ') : '재료 없음'
+    };
+  }
+
+  function run(){
+    var th = +g('th').value;
+    var tw = +g('tw').value;
+    var rm = +g('rt2').value;
+    var t = +g('ti').value;
+    var q = info();
+
+    g('oth').textContent = th + 'cm';
+    g('otw').textContent = tw + '도';
+    g('ort').textContent = rm + '도';
+    g('oti').textContent = t + '분';
+
+    L.forEach(function(r){ r.o.textContent = r.a + '스푼'; });
+
+    var dA = curveA(t) * (tw - rm) / 38;
+    var d = [dA, dA / 2.1, dA / 3.0, dA / (1 + q.S * th)];
+    customScore = q.S * th;
+
+    d.forEach(function(v, n){
+      var pc = Math.max(4, Math.min(100, ((rm + v - 5) / 45) * 100)) + '%';
+      g('x' + n).style.width = pc;
+      g('y' + n).textContent = (rm + v).toFixed(1) + '도';
+    });
+
+    g('rs').textContent = (rm + d[3]).toFixed(1) + '도';
+    g('rtl').textContent = t + '분 뒤 예측 바깥 온도';
+    g('hn').textContent = q.n;
+    g('nmL').textContent = '내: ' + q.n;
+
+    if(t === 0){
+      g('rd').textContent = '시간 슬라이더를 움직이거나 시간 재생을 눌러 보세요.';
+    } else if(d[3] <= d[2] + 0.05){
+      g('rd').textContent = '도전 성공! 스티로폼만큼 잘 막았어요. (처음보다 +' + d[3].toFixed(1) + '도)';
+    } else {
+      g('rd').textContent = '처음보다 +' + d[3].toFixed(1) + '도 올랐어요. 스티로폼보다 ' + (d[3] - d[2]).toFixed(1) + '도 더 올랐어요.';
+    }
+    g('rm').textContent = q.t + ' · 물풀 소량 · 두께 ' + th + 'cm';
+
+    // 비율 바 업데이트
+    var mix = g('mix');
+    mix.innerHTML = '';
+    if(q.tot > 0){
+      L.forEach(function(r){
+        if(r.a <= 0) return;
+        var sp = document.createElement('span');
+        var pct = Math.round((r.a / q.tot) * 100);
+        sp.style.width = (r.a / q.tot * 100) + '%';
+        sp.style.background = col(r.n);
+        if(pct >= 14) sp.textContent = r.n + ' ' + pct + '%';
+        mix.appendChild(sp);
+      });
+    }
+
+    return { txt: q.t + ' · 두께 ' + th + 'cm · 물 ' + tw + '도 · ' + t + '분 → 바깥 ' + (rm + d[3]).toFixed(1) + '도' };
+  }
+
+  // 프리셋 버튼 생성
+  var preBox = g('pre');
+  PRESETS.forEach(function(p){
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.textContent = '+ ' + p[0];
+    b.onclick = function(){ addIngredient(p[0], 2, p[1]); };
+    preBox.appendChild(b);
+  });
+
+  g('ad').onclick = function(){
+    var inp = g('nm');
+    var val = inp.value.trim();
+    if(!val) return;
+    addIngredient(val, 2, 1.0);
+    inp.value = '';
+  };
+  g('nm').onkeydown = function(e){
+    if(e.key === 'Enter'){
+      e.preventDefault();
+      g('ad').click();
+    }
+  };
+
+  ['th', 'tw', 'rt2', 'ti'].forEach(function(id){
+    g(id).oninput = run;
+  });
+
+  g('pl').onclick = function(){
+    var btn = g('pl');
+    var ti = g('ti');
+    if(simTimer){
+      clearInterval(simTimer);
+      simTimer = null;
+      btn.textContent = '시간 재생';
+      return;
+    }
+    ti.value = 0;
+    run();
+    btn.textContent = '멈춤';
+    simTimer = setInterval(function(){
+      if(+ti.value >= 30){
+        clearInterval(simTimer);
+        simTimer = null;
+        btn.textContent = '시간 재생';
+        return;
+      }
+      ti.value = +ti.value + 1;
+      run();
+    }, 140);
+  };
+
+  g('sv').onclick = function(){
+    var res = run();
+    var li = document.createElement('li');
+    var sp = document.createElement('span');
+    sp.textContent = res.txt;
+    var rmBtn = document.createElement('button');
+    rmBtn.type = 'button';
+    rmBtn.textContent = '삭제';
+    rmBtn.onclick = function(){ li.remove(); };
+    li.appendChild(sp);
+    li.appendChild(rmBtn);
+    g('svl').prepend(li);
+  };
+
+  function resetSim(){
+    if(simTimer){
+      clearInterval(simTimer);
+      simTimer = null;
+      g('pl').textContent = '시간 재생';
+    }
+    g('th').value = 1;
+    g('tw').value = 60;
+    g('rt2').value = 22;
+    g('ti').value = 30;
+    rows.innerHTML = '';
+    L = [];
+    addIngredient('커피 찌꺼기', 3, 1.0);
+    addIngredient('폐지', 3, 1.3);
+  }
+  g('rs2').onclick = resetSim;
+  resetSim();
+
+  // 4. 입자 열전도 캔버스 애니메이션
+  var cv = g('cv');
+  var ctx = cv.getContext('2d');
+  var paused = false;
+  var N = 14;
+  var temps = [
+    new Array(N).fill(0),
+    new Array(N).fill(0),
+    new Array(N).fill(0),
+    new Array(N).fill(0)
+  ];
+
+  function resetHeat(){
+    for(var r = 0; r < 4; r++){
+      temps[r].fill(0);
+      temps[r][0] = 1;
+    }
+  }
+  resetHeat();
+
+  g('cp').onclick = function(){
+    paused = !paused;
+    g('cp').textContent = paused ? '계속 재생' : '멈춤';
+  };
+  g('cr').onclick = function(){
+    resetHeat();
+  };
+
+  var lastTime = performance.now();
+  function loop(now){
+    var dt = Math.min(0.05, (now - lastTime) / 1000);
+    lastTime = now;
+
+    var dpr = window.devicePixelRatio || 1;
+    var rect = cv.getBoundingClientRect();
+    if(rect.width > 0 && (cv.width !== Math.round(rect.width * dpr) || cv.height !== Math.round(rect.height * dpr))){
+      cv.width = Math.round(rect.width * dpr);
+      cv.height = Math.round(rect.height * dpr);
+    }
+
+    var W = cv.width / dpr;
+    var H = cv.height / dpr;
+    ctx.save();
+    ctx.scale(dpr, dpr);
+    ctx.clearRect(0, 0, W, H);
+
+    var isDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+    var textCol = isDark ? '#f3ebe2' : '#2b2420';
+    var subCol = isDark ? '#c2b4a6' : '#6e625a';
+    var trackCol = isDark ? '#362a23' : '#f3e6d6';
+
+    var spd = +g('cs').value;
+    var myRate = Math.max(0.015, Math.min(0.22, 0.14 / (1 + customScore * 1.3)));
+    var rates = [0.34, 0.065, 0.032, myRate];
+    var labels = ['금속 (비교용)', 'B 커피·폐지', 'C 스티로폼', '내 단열재'];
+
+    if(!paused){
+      for(var step = 0; step < spd; step++){
+        for(var r = 0; r < 4; r++){
+          temps[r][0] = 1;
+          var next = temps[r].slice();
+          var k = rates[r];
+          for(var i = 1; i < N; i++){
+            var left = temps[r][i - 1] - temps[r][i];
+            var right = (i < N - 1) ? (temps[r][i + 1] - temps[r][i]) : (-temps[r][i] * 0.08);
+            next[i] += k * (left + right);
+          }
+          temps[r] = next;
+        }
+      }
+    }
+
+    var padL = W < 440 ? 94 : 118;
+    var padR = W < 440 ? 64 : 88;
+    var usableW = Math.max(120, W - padL - padR);
+    var rowH = H / 4;
+
+    ctx.font = '13px "Gowun Dodum", sans-serif';
+    ctx.textBaseline = 'middle';
+
+    for(var r = 0; r < 4; r++){
+      var cy = rowH * r + rowH * 0.5;
+      ctx.fillStyle = r === 3 ? (isDark ? '#dfa874' : '#8b4d1b') : textCol;
+      ctx.textAlign = 'left';
+      ctx.fillText(labels[r], 8, cy);
+
+      for(var i = 0; i < N; i++){
+        var val = Math.max(0, Math.min(1, temps[r][i]));
+        var px = padL + (i / (N - 1)) * usableW;
+        var vib = paused ? 0 : Math.sin(now * 0.025 + i * 1.7 + r) * val * 2.4;
+        var py = cy + vib;
+
+        var red = Math.round(59 + (217 - 59) * val);
+        var grn = Math.round(130 + (83 - 130) * val);
+        var blu = Math.round(196 + (79 - 196) * val);
+
+        ctx.beginPath();
+        ctx.arc(px, py, 5.2 + val * 2.2, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgb(' + red + ',' + grn + ',' + blu + ')';
+        ctx.fill();
+      }
+
+      // 오른쪽 도달 열량 막대
+      var endHeat = Math.max(0, Math.min(1, temps[r][N - 1] * 1.35));
+      var bx = W - padR + 12;
+      var bw = padR - 20;
+      ctx.fillStyle = trackCol;
+      ctx.fillRect(bx, cy - 6, bw, 12);
+      ctx.fillStyle = endHeat > 0.55 ? '#d9534f' : (endHeat > 0.25 ? '#b5651d' : '#2e8b57');
+      ctx.fillRect(bx, cy - 6, bw * endHeat, 12);
+
+      ctx.fillStyle = subCol;
+      ctx.font = '11px "Gowun Dodum", sans-serif';
+      ctx.textAlign = 'right';
+      ctx.fillText(Math.round(endHeat * 100) + '%', W - 8, cy - 13);
+      ctx.font = '13px "Gowun Dodum", sans-serif';
+    }
+
+    ctx.restore();
+    requestAnimationFrame(loop);
+  }
+  requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>
